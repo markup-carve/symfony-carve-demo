@@ -55,7 +55,7 @@ the bundle gains a Twig filter or function, a service method, a command or a con
 | Extensions | `/extensions` | `tabs` and `wikilinks`, static mode, and the `heading_permalinks` and `autolink` shortcuts |
 | Live Editor | `/form` | A form validated by `ValidCarve` (`strict`, `lint`, `preset`, `maxLength`) with a rendered preview |
 | Safe Output | `/safe-mode` | `raw_html` and `url_policy` against an XSS payload |
-| Syntax | `/syntax` | A gallery of Carve 0.2 constructs |
+| Syntax | `/syntax` | A gallery of Carve 0.2 constructs, including snippets, the leaf extension line, typed metadata blocks and the glued div name |
 | Diagrams | `/diagrams` | The `diagrams` option turning fences into hydration elements, with all eight presets drawn live in the browser |
 
 Every Carve source the pages show lives in `content/`. `tests/ContentTest.php` checks that each one is canonical

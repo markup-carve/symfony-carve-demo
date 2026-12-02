@@ -279,6 +279,19 @@ final class DemoPagesTest extends WebTestCase
         self::assertStringContainsString('<s>strikethrough</s>', $html);
     }
 
+    public function testSyntaxGalleryShowsTheLateCarve02Syntax(): void
+    {
+        $html = $this->page('syntax');
+
+        self::assertStringContainsString("<p>Carve 0.2.0 is out.</p>\n<p>0.2.0</p>", $html);
+        self::assertStringContainsString('<div class="ext-badge demo">New</div>', $html);
+        self::assertStringContainsString('<div class="ext-youtube" title="Demo">dQw4w9WgXcQ</div>', $html);
+        self::assertStringContainsString('<p>The release page.</p>', $html);
+        self::assertStringNotContainsString('<p>audience: framework users</p>', $html);
+        self::assertStringContainsString('<aside class="admonition note" aria-label="Note">', $html);
+        self::assertStringContainsString("<pre><code>::: note\n", $html);
+    }
+
     public function testDiagramsEmitHydrationMarkupForEveryPreset(): void
     {
         $html = $this->page('diagrams');

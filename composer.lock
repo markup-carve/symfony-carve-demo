@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2eca016b1a1e924e62eaae739b26f0e6",
+    "content-hash": "be9f67520e2c8a8f2e20305baec48d50",
     "packages": [
         {
             "name": "dflydev/dot-access-data",
@@ -83,16 +83,16 @@
         },
         {
             "name": "league/commonmark",
-            "version": "2.10.7",
+            "version": "2.10.11",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "8eb53e906fd60c67038d22f1f1cab420ed58b8be"
+                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/8eb53e906fd60c67038d22f1f1cab420ed58b8be",
-                "reference": "8eb53e906fd60c67038d22f1f1cab420ed58b8be",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
+                "reference": "6b3e51fc89ef73ae5f0178ebe4e426492c230c07",
                 "shasum": ""
             },
             "require": {
@@ -186,7 +186,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-31T13:35:37+00:00"
+            "time": "2026-12-01T12:13:14+00:00",
+            "published-time": "2026-12-01T12:13:25+00:00"
         },
         {
             "name": "league/config",
@@ -276,30 +277,33 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/carve-php.git",
-                "reference": "193e3a327c8da535cd5319271ba9ccdd928d54bf"
+                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/193e3a327c8da535cd5319271ba9ccdd928d54bf",
-                "reference": "193e3a327c8da535cd5319271ba9ccdd928d54bf",
+                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/eef7a32857f5308b73c9ff724feae9969a18f746",
+                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746",
                 "shasum": ""
             },
             "require": {
                 "php": "^8.2",
                 "symfony/polyfill-intl-normalizer": "^1.27"
             },
+            "conflict": {
+                "league/commonmark": "<2.10.10"
+            },
             "require-dev": {
-                "league/commonmark": "^2.9.2",
+                "league/commonmark": "^2.10.10",
                 "php-collective/code-sniffer": "^0.6.8",
-                "php-collective/djot": "^0.1.35",
+                "php-collective/djot": "^0.1.36",
                 "phpstan/phpstan": "^2.1.32",
                 "phpunit/phpunit": "^11.0 || ^12.0 || ^13.0"
             },
             "suggest": {
                 "ext-dom": "Required for HTML import and HTML heading-ID conversion.",
                 "ext-intl": "Recommended for heading-ID transliteration: enables ICU romanization of non-Latin scripts (e.g. CJK, Arabic). Without it, a baked map covers Latin/Cyrillic/punctuation identically and other scripts fall back to the generated `section` id.",
-                "league/commonmark": "Required for Markdown and GFM import (^2.9.2).",
-                "php-collective/djot": "Required for Djot import (^0.1.35)."
+                "league/commonmark": "Required for Markdown and GFM import (^2.10.10).",
+                "php-collective/djot": "Required for Djot import (^0.1.36)."
             },
             "default-branch": true,
             "bin": [
@@ -325,13 +329,16 @@
                     "homepage": "https://github.com/php-collective"
                 }
             ],
-            "description": "PHP parser for Carve, a lightweight markup language for documents and the web.",
+            "description": "PHP parser, HTML renderer, linter, formatter and importers for Carve, a lightweight markup language for documents and the web.",
             "homepage": "https://markup-carve.github.io/carve/",
             "keywords": [
                 "carve",
                 "djot",
+                "html",
+                "markdown",
                 "markup",
-                "parser"
+                "parser",
+                "renderer"
             ],
             "support": {
                 "issues": "https://github.com/markup-carve/carve-php/issues",
@@ -343,7 +350,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-28T00:19:34+00:00"
+            "time": "2026-12-02T23:23:05+00:00",
+            "published-time": "2026-12-02T23:23:11+00:00"
         },
         {
             "name": "markup-carve/symfony-carve",
@@ -351,17 +359,17 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/symfony-carve.git",
-                "reference": "a6deb78a071f3b6c3dd02b9463790f73c4d8efbf"
+                "reference": "e6a86ba55e72bcd964e5dc700cdc551d82ba3000"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/symfony-carve/zipball/a6deb78a071f3b6c3dd02b9463790f73c4d8efbf",
-                "reference": "a6deb78a071f3b6c3dd02b9463790f73c4d8efbf",
+                "url": "https://api.github.com/repos/markup-carve/symfony-carve/zipball/e6a86ba55e72bcd964e5dc700cdc551d82ba3000",
+                "reference": "e6a86ba55e72bcd964e5dc700cdc551d82ba3000",
                 "shasum": ""
             },
             "require": {
                 "league/commonmark": "^2.9.2",
-                "markup-carve/carve-php": "dev-main#6ceebc52181efc1f5dfe6f5e7964b75c43f13a90",
+                "markup-carve/carve-php": "dev-main#e8bca22808e43a2ca75b3bf46006b716db3f7f34",
                 "php": "^8.2",
                 "php-collective/djot": "^0.1.35",
                 "psr/log": "^1.1 || ^2.0 || ^3.0",
@@ -425,7 +433,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T01:06:15+00:00"
+            "time": "2026-12-02T22:09:45+00:00",
+            "published-time": "2026-12-02T22:09:50+00:00"
         },
         {
             "name": "nette/schema",
@@ -6414,5 +6423,5 @@
     "platform-overrides": {
         "php": "8.2.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

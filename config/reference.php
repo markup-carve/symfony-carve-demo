@@ -738,6 +738,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     labels?: array<string, scalar|Param|null>,
  *     diagrams?: list<scalar|Param|null>,
  *     extensions?: list<mixed>,
+ *     renderers?: array<string, mixed>,
  *     include_root?: scalar|Param|null, // Absolute containment root for opt-in file includes. // Default: null
  *     cache?: array{ // Cache rendered HTML in a Symfony cache pool, keyed by source and render options.
  *         enabled?: bool|Param, // Default: false
