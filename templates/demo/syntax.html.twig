@@ -16,6 +16,9 @@
             The gallery also covers Carve's newer and more deliberate behaviors: the inline literal
             <code>!`...`</code>, definition lists, footnotes, smart typography (dash runs, ellipsis, quotes),
             tight versus loose lists, escaped block markers, and blocks inside list items (indented under the item).
+            It ends with the late Carve 0.2 additions: snippets (<code>{$name}: value</code> and <code>{{ '{{ $name }}' }}</code>),
+            the leaf extension line <code>::name[label]{attrs}</code>, typed metadata blocks (<code>---yaml</code>,
+            <code>---toml</code>, <code>---json</code>) and the glued div name <code>:::note</code>.
             Every source on this page lives in <code>content/syntax/</code> and is checked with <code>carve fmt --check</code> and <code>carve lint</code>.
         </p>
     </div>
@@ -51,4 +54,25 @@
             </div>
         </div>
     {% endfor %}
+
+    <div class="card">
+        <h2>Glued div name <code>:::note</code></h2>
+        <p class="lead">
+            A div name may follow the colons with no space. <code>:::note</code> opens the same admonition as
+            <code>::: note</code>, and <code>carve fmt</code> writes the spaced form. This source lives in
+            <code>content/samples/</code> because it is deliberately not canonical.
+        </p>
+        <div class="columns">
+            <div>
+                <div class="label">Source</div>
+                <pre><code>{{ glued_div.source }}</code></pre>
+                <div class="label">After carve fmt</div>
+                <pre><code>{{ glued_div.formatted }}</code></pre>
+            </div>
+            <div>
+                <div class="label">Rendered</div>
+                <div class="rendered carve">{{ glued_div.html|raw }}</div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

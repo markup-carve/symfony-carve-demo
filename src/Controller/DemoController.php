@@ -49,6 +49,9 @@ class DemoController extends AbstractController
         'Escaped block markers' => 'escaped-markers',
         'Blocks inside list items' => 'list-item-blocks',
         'CSV and TSV tables' => 'csv-tsv',
+        'Snippets' => 'snippets',
+        'Leaf extension line' => 'leaf-extension',
+        'Typed metadata blocks' => 'typed-metadata',
     ];
 
     private const DIAGRAMS = [
@@ -373,10 +376,12 @@ class DemoController extends AbstractController
             $rendered[$label] = ['source' => $source, 'html' => $carve->render($source)];
         }
         $literal = $this->source('syntax/inline-literal.crv');
+        $glued = $this->source('samples/glued-div.crv');
 
         return $this->render('demo/syntax.html.twig', [
             'examples' => $rendered,
             'inline_literal' => ['source' => $literal, 'html' => $carve->render($literal)],
+            'glued_div' => ['source' => $glued, 'html' => $carve->render($glued), 'formatted' => Carve::format($glued)],
         ]);
     }
 

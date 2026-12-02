@@ -20,6 +20,7 @@ final class ContentTest extends TestCase
         'samples/lint-findings.crv' => 'shows lint findings',
         'broken.crv' => 'shows an include warning',
         'samples/account-overview.crv' => 'resolved by the host resolver, not files',
+        'samples/glued-div.crv' => 'shows the glued div name, which fmt spaces',
     ];
 
     /** @return iterable<string, array{string}> */
@@ -57,5 +58,8 @@ final class ContentTest extends TestCase
         $unformatted = (string) file_get_contents($root.'/samples/unformatted.crv');
         self::assertNotSame(Carve::format($unformatted), $unformatted);
         self::assertNotSame([], Carve::lint((string) file_get_contents($root.'/samples/lint-findings.crv')));
+        $glued = (string) file_get_contents($root.'/samples/glued-div.crv');
+        self::assertNotSame(Carve::format($glued), $glued);
+        self::assertSame([], Carve::lint($glued));
     }
 }
