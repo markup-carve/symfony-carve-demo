@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "be9f67520e2c8a8f2e20305baec48d50",
+    "content-hash": "703b2d25e4467919de890028772861ae",
     "packages": [
         {
             "name": "dflydev/dot-access-data",
@@ -186,8 +186,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-01T12:13:14+00:00",
-            "published-time": "2026-12-01T12:13:25+00:00"
+            "time": "2026-12-01T12:13:14+00:00"
         },
         {
             "name": "league/config",
@@ -277,12 +276,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/carve-php.git",
-                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746"
+                "reference": "0d2e56c680fffccfc5b9fc12052344b61d36f01e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/eef7a32857f5308b73c9ff724feae9969a18f746",
-                "reference": "eef7a32857f5308b73c9ff724feae9969a18f746",
+                "url": "https://api.github.com/repos/markup-carve/carve-php/zipball/0d2e56c680fffccfc5b9fc12052344b61d36f01e",
+                "reference": "0d2e56c680fffccfc5b9fc12052344b61d36f01e",
                 "shasum": ""
             },
             "require": {
@@ -350,8 +349,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T23:23:05+00:00",
-            "published-time": "2026-12-02T23:23:11+00:00"
+            "time": "2026-12-03T22:15:19+00:00"
         },
         {
             "name": "markup-carve/symfony-carve",
@@ -359,19 +357,19 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/markup-carve/symfony-carve.git",
-                "reference": "e6a86ba55e72bcd964e5dc700cdc551d82ba3000"
+                "reference": "13b4bc76efa5458a3664ad2d0e72792646fc4565"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/markup-carve/symfony-carve/zipball/e6a86ba55e72bcd964e5dc700cdc551d82ba3000",
-                "reference": "e6a86ba55e72bcd964e5dc700cdc551d82ba3000",
+                "url": "https://api.github.com/repos/markup-carve/symfony-carve/zipball/13b4bc76efa5458a3664ad2d0e72792646fc4565",
+                "reference": "13b4bc76efa5458a3664ad2d0e72792646fc4565",
                 "shasum": ""
             },
             "require": {
-                "league/commonmark": "^2.9.2",
-                "markup-carve/carve-php": "dev-main#e8bca22808e43a2ca75b3bf46006b716db3f7f34",
+                "league/commonmark": "^2.10.10",
+                "markup-carve/carve-php": "dev-main#0d2e56c680fffccfc5b9fc12052344b61d36f01e",
                 "php": "^8.2",
-                "php-collective/djot": "^0.1.35",
+                "php-collective/djot": "^0.1.36",
                 "psr/log": "^1.1 || ^2.0 || ^3.0",
                 "symfony/cache-contracts": "^2.5 || ^3.0",
                 "symfony/config": "^6.4 || ^7.0",
@@ -433,8 +431,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-02T22:09:45+00:00",
-            "published-time": "2026-12-02T22:09:50+00:00"
+            "time": "2026-12-03T22:19:14+00:00"
         },
         {
             "name": "nette/schema",
@@ -596,16 +593,16 @@
         },
         {
             "name": "php-collective/djot",
-            "version": "0.1.35",
+            "version": "0.1.36",
             "source": {
                 "type": "git",
                 "url": "https://github.com/php-collective/djot-php.git",
-                "reference": "709058dd11572cd861aab35919244e12d84431a5"
+                "reference": "3274f7b71a7227b71b7eadef4d21f996d4d92db2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/php-collective/djot-php/zipball/709058dd11572cd861aab35919244e12d84431a5",
-                "reference": "709058dd11572cd861aab35919244e12d84431a5",
+                "url": "https://api.github.com/repos/php-collective/djot-php/zipball/3274f7b71a7227b71b7eadef4d21f996d4d92db2",
+                "reference": "3274f7b71a7227b71b7eadef4d21f996d4d92db2",
                 "shasum": ""
             },
             "require": {
@@ -650,7 +647,7 @@
             ],
             "support": {
                 "issues": "https://github.com/php-collective/djot-php/issues",
-                "source": "https://github.com/php-collective/djot-php/tree/0.1.35"
+                "source": "https://github.com/php-collective/djot-php/tree/0.1.36"
             },
             "funding": [
                 {
@@ -658,7 +655,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-11T11:34:56+00:00"
+            "time": "2026-11-30T06:10:55+00:00"
         },
         {
             "name": "psr/cache",
