@@ -2,7 +2,7 @@
 
 :::: tabs
 ::: tab "Composer"
-Run `composer require markup-carve/symfony-carve:dev-main`.
+Run `composer require markup-carve/symfony-carve`.
 :::
 
 ::: tab "Configuration"
