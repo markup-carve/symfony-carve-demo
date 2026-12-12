@@ -6,6 +6,8 @@ namespace App\Tests;
 
 use MarkupCarve\Carve\Carve;
 use MarkupCarve\Carve\Include\FileResolver;
+use MarkupCarve\Carve\Option\Includes;
+use MarkupCarve\Carve\Options;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -47,8 +49,8 @@ final class ContentTest extends TestCase
         }
 
         self::assertSame(Carve::format($source), $source, "{$relative} is not canonical");
-        $includes = ['resolver' => FileResolver::forRoot($root), 'file' => $relative];
-        $codes = array_map(static fn ($diagnostic): string => $diagnostic->code, Carve::lint($source, ['includes' => $includes]));
+        $options = new Options(includes: new Includes(FileResolver::forRoot($root), file: $relative));
+        $codes = array_map(static fn ($diagnostic): string => $diagnostic->code->value, Carve::lint($source, $options));
         self::assertSame([], $codes, "{$relative} has lint findings");
     }
 

@@ -9,7 +9,7 @@ A runnable Symfony application demonstrating the
 
 Carve is a lightweight markup language for structured documents, with clear, consistent syntax.
 
-The demo runs on the released symfony-carve 0.2 and carve-php 0.2.
+The demo runs on the released symfony-carve 0.2.1 and carve-php 0.2.1.
 
 ## Requirements
 
@@ -34,7 +34,7 @@ Then open <http://localhost:8000>.
 
 ## What the demo shows
 
-Every public feature of symfony-carve 0.2 is shown on a page, and `tests/FeatureCoverageTest.php` fails when
+Every public feature of symfony-carve 0.2.1 is shown on a page, and `tests/FeatureCoverageTest.php` fails when
 the bundle gains a Twig filter or function, a service method, a command or a config key that no page uses.
 
 | Page | Route | Demonstrates |
@@ -43,16 +43,16 @@ the bundle gains a Twig filter or function, a service method, a command or a con
 | Twig Filter | `/twig-filter` | `{{ source\|carve }}` and per-call render options |
 | Twig Function | `/twig-function` | `{{ carve(source) }}` and `{{ carve_file('parts/checklist.crv') }}` |
 | Twig Tools | `/twig-tools` | `carve_document()` (table of contents, frontmatter `meta()`), `carve_format`, `carve_lint()` |
-| Service | `/service` | `CarveRenderer`: `render()`, `renderResult()`, `parse()`, `withOptions()` |
+| Service | `/service` | `CarveRenderer`: `render()`, `renderResult()`, `parse()`, `withOptions()`; typed AST 3.0 with node `id` fields and enum-based direct engine options |
 | CarveTools | `/tools` | `format()`, `isFormatted()`, `lint()` with and without an include root, import from HTML, Markdown and Djot |
 | Console | `/console` | `carve:render`, `carve:fmt`, `carve:lint`, `carve:convert`, each run while the page renders |
-| Includes | `/includes` | `renderFileWithReport()`, `renderFileAs()`, `getIncludeRoot()`, include warnings, a named region, code and CSV includes narrowed with `@rows` and `@cols`, and a host `IncludeResolver` |
+| Includes | `/includes` | `renderFileWithReport()`, `renderFileAs()`, `getIncludeRoot()`, include warnings, a named region, code and CSV includes narrowed with `@rows` and `@cols`, and a typed host `IncludeResolver` |
 | Outputs & Profiles | `/outputs-profiles` | HTML, plain text, Markdown and ANSI, `renderFileAs()`, the four profiles, `carve_text` and `carve_markdown` |
 | Render Options | `/options` | `heading_ids`, `sections`, `source_lines`, `smart_typography`, `soft_break_mode`, `mode`, `symbols`, `labels` and the render cache |
 | Extensions | `/extensions` | `tabs` and `wikilinks`, static mode, and the `heading_permalinks` and `autolink` shortcuts |
 | Live Editor | `/form` | A form validated by `ValidCarve` (`strict`, `lint`, `preset`, `maxLength`) with a rendered preview |
 | Safe Output | `/safe-mode` | `raw_html` and `url_policy` against an XSS payload |
-| Syntax | `/syntax` | A gallery of Carve 0.2 constructs, including snippets, the leaf extension line, typed metadata blocks and the glued div name |
+| Syntax | `/syntax` | A gallery of Carve 0.2 constructs, including long arrow punctuation, snippets, the leaf extension line, typed metadata blocks and the glued div name |
 | Diagrams | `/diagrams` | The `diagrams` option turning fences into hydration elements, with all eight presets drawn live in the browser |
 
 Every Carve source the pages show lives in `content/`. `tests/ContentTest.php` checks that each one is canonical

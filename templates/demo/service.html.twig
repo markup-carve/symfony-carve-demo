@@ -12,7 +12,7 @@ public function show(CarveRenderer $carve): Response
 {
     $html = $carve->render($source);              // HTML string
     $result = $carve->renderResult($source);      // RenderedCarve: html, toc(), meta()
-    $tree = $carve->parse($source);               // Carve\Node tree
+    $tree = $carve->parse($source);               // readonly Ast\Node\Document, AST 3.0
     $other = $carve->withOptions(['sections' => false])->render($source);
 
     return new Response($html);
@@ -37,6 +37,9 @@ public function show(CarveRenderer $carve): Response
             <h2><code>parse()</code></h2>
             <p>The node tree of the source above, one node type per line.</p>
             <pre id="service-tree"><code>{{ tree|join("\n") }}</code></pre>
+            <h3>AST contract 3.0</h3>
+            <p>This short <code>= Identity</code> tree is readonly. Its JSON has an <code>id</code> field on each node for host-assigned identity; parsed nodes have <code>null</code> ids until an editor assigns them.</p>
+            <pre id="service-tree-json"><code>{{ tree_json }}</code></pre>
         </div>
         <div class="card">
             <h2><code>renderResult()</code></h2>
@@ -49,6 +52,16 @@ public function show(CarveRenderer $carve): Response
             <h2 style="margin-top:20px;"><code>withOptions()</code></h2>
             <p>A copy of the service with other render options, here <code>['sections' =&gt; false, 'heading_ids' =&gt; 'lower']</code>:</p>
             <pre id="service-with-options"><code>{{ static_html }}</code></pre>
+            <h3>Typed engine options</h3>
+            <p>The bundle accepts YAML strings and validates them into the engine's enums. Direct engine calls use the enum cases:</p>
+            <pre><code>use MarkupCarve\Carve\Options;
+use MarkupCarve\Carve\Option\HeadingIds;
+
+$html = Carve::render('= Enum option', new Options(
+    sections: false,
+    headingIds: HeadingIds::AsciiLower,
+));</code></pre>
+            <pre id="service-typed-options"><code>{{ typed_options_html }}</code></pre>
         </div>
     </div>
 {% endblock %}

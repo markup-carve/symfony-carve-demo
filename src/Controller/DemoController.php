@@ -8,7 +8,11 @@ use App\Carve\ConfigIncludeResolver;
 use App\Entity\Article;
 use App\Form\ArticleType;
 use MarkupCarve\Carve\Carve;
-use MarkupCarve\Carve\Node;
+use MarkupCarve\Carve\Ast\Node;
+use MarkupCarve\Carve\Ast\NodeWalker;
+use MarkupCarve\Carve\Option\Includes;
+use MarkupCarve\Carve\Option\HeadingIds;
+use MarkupCarve\Carve\Options;
 use MarkupCarve\SymfonyCarve\CarveRenderer;
 use MarkupCarve\SymfonyCarve\CarveTools;
 use MarkupCarve\SymfonyCarve\Command\ConvertCommand;
@@ -149,6 +153,8 @@ class DemoController extends AbstractController
             'article' => $article,
             'result' => $result,
             'tree' => $this->outline($carve->parse($source)),
+            'tree_json' => json_encode($carve->parse('= Identity'), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES),
+            'typed_options_html' => Carve::render('= Enum option', new Options(sections: false, headingIds: HeadingIds::AsciiLower)),
             'static_html' => $carve->withOptions(['sections' => false, 'heading_ids' => 'lower'])->render("= Hello *world*\n"),
         ]);
     }
@@ -213,8 +219,8 @@ class DemoController extends AbstractController
 
         // A host resolver goes straight to the engine; the bundle's own include path is the file resolver.
         $dynamicSource = $this->source('samples/account-overview.crv');
-        $includes = ['resolver' => $snippetResolver];
-        $dynamic = Carve::renderWithDiagnostics($dynamicSource, ['includes' => $includes]);
+        $options = new Options(includes: new Includes($snippetResolver));
+        $dynamic = Carve::renderWithDiagnostics($dynamicSource, $options);
 
         return $this->render('demo/file_includes.html.twig', [
             'include_root' => substr((string) $carve->getIncludeRoot(), strlen($this->projectDir) + 1),
@@ -229,7 +235,7 @@ class DemoController extends AbstractController
             'broken_warnings' => $brokenReport['warnings'],
             'dynamic_source' => $dynamicSource,
             'dynamic_html' => $dynamic->html,
-            'dynamic_dependencies' => Carve::includeDependencies($dynamicSource, ['includes' => $includes]),
+            'dynamic_dependencies' => Carve::includeDependencies($dynamicSource, $options),
             'dynamic_warnings' => array_map(static fn ($diagnostic): string => $diagnostic->message, $dynamic->diagnostics),
         ]);
     }
@@ -429,9 +435,9 @@ class DemoController extends AbstractController
     /** @return list<string> */
     private function outline(Node $node, int $depth = 0): array
     {
-        $lines = [str_repeat('  ', $depth).$node->type];
-        foreach ($node->children ?? [] as $child) {
-            $lines = [...$lines, ...$this->outline($child, $depth + 1)];
+        $lines = [str_repeat('  ', $depth).$node->type()->value];
+        foreach ((new NodeWalker($node))->children($node) as $child) {
+            array_push($lines, ...$this->outline($child, $depth + 1));
         }
 
         return $lines;
