@@ -41,7 +41,11 @@ $text = $carve->renderFileAs($path, 'text');      // html, text, markdown or ans
         <p>A host resolver (<code>App\Carve\ConfigIncludeResolver</code>, a Carve <code>IncludeResolver</code>) reads
             snippets from trusted application configuration. The same seam can query a database or another content store.
             The bundle's own include path is the file resolver, so this card calls the engine directly:</p>
-        <pre><code>Carve::renderWithDiagnostics($source, ['includes' => ['resolver' => $resolver]]);</code></pre>
+        <pre><code>use MarkupCarve\Carve\Options;
+use MarkupCarve\Carve\Option\Includes;
+
+$options = new Options(includes: new Includes($resolver));
+Carve::renderWithDiagnostics($source, $options);</code></pre>
         <pre><code>{{ dynamic_source }}</code></pre>
         <h3>Rendered result</h3>
         <div class="rendered carve" id="includes-dynamic">{{ dynamic_html|raw }}</div>
