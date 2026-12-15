@@ -9,7 +9,7 @@ A runnable Symfony application demonstrating the
 
 Carve is a lightweight markup language for structured documents, with clear, consistent syntax.
 
-The demo runs on the released symfony-carve 0.2.1 and carve-php 0.2.1.
+The demo runs on the released symfony-carve 0.2.1 and carve-php 0.2.2.
 
 ## Requirements
 
