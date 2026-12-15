@@ -7,7 +7,7 @@
         "php": ">=8.2",
         "ext-ctype": "*",
         "ext-iconv": "*",
-        "markup-carve/carve-php": "^0.2.1",
+        "markup-carve/carve-php": "^0.2.2",
         "markup-carve/symfony-carve": "^0.2.1",
         "symfony/console": "7.4.*",
         "symfony/dotenv": "7.4.*",
