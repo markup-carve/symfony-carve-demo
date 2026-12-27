@@ -248,7 +248,11 @@ class DemoController extends AbstractController
         $source = $this->source('samples/release-notes.crv');
         $profiles = [];
         foreach (['full', 'article', 'comment', 'minimal'] as $profile) {
-            $profiles[$profile] = $carve->withOptions(['profile' => $profile])->render($source);
+            $profiles[$profile] = [
+                'html' => $carve->withOptions(['profile' => $profile])->render($source),
+                // The HTML card above already carries the heading id.
+                'preview' => $carve->withOptions(['profile' => $profile, 'heading_ids' => 'off'])->render($source),
+            ];
         }
 
         return $this->render('demo/outputs_profiles.html.twig', [
@@ -280,7 +284,13 @@ class DemoController extends AbstractController
         ];
         $rendered = [];
         foreach ($variants as $label => [$options, $note]) {
-            $rendered[$label] = ['options' => $options, 'note' => $note, 'html' => $carve->withOptions($options)->render($source)];
+            $rendered[$label] = [
+                'options' => $options,
+                'note' => $note,
+                'html' => $carve->withOptions($options)->render($source),
+                // Most variants give the heading the same id, so only a variant that sets heading_ids keeps it here.
+                'preview' => $carve->withOptions($options + ['heading_ids' => 'off'])->render($source),
+            ];
         }
 
         $labelled = new CarveRenderer(labels: ['admonitionNote' => 'Hinweis'], symbols: ['carve' => '🪶', 'tm' => '™']);
@@ -348,12 +358,15 @@ class DemoController extends AbstractController
     public function safeMode(CarveRenderer $carve): Response
     {
         $source = $this->source('samples/untrusted.crv');
+        $httpsOnly = $carve->withOptions(['url_policy' => ['allow' => ['https']]]);
 
         return $this->render('demo/safe_mode.html.twig', [
             'source' => $source,
             'escaped' => $carve->render($source),
             'trusted' => $carve->withOptions(['raw_html' => true])->render($source),
-            'https_only' => $carve->withOptions(['url_policy' => ['allow' => ['https']]])->render($source),
+            'https_only' => $httpsOnly->render($source),
+            // The first card already carries the heading id.
+            'https_only_preview' => $httpsOnly->withOptions(['heading_ids' => 'off'])->render($source),
         ]);
     }
 
