@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 [$script, $directory, $basePath] = $argv;
 $errors = [];
+if (! is_file($directory.'/index.html')) {
+    $errors[] = "{$directory}: no index.html, so there is no export to check";
+}
 $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($directory));
 foreach ($iterator as $file) {
     if ($file->getExtension() !== 'html') {

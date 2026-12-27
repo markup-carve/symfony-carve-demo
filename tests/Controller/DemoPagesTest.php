@@ -201,6 +201,30 @@ final class DemoPagesTest extends WebTestCase
         self::assertStringContainsString('<p>A <em>short</em> comment.</p>', $html);
     }
 
+    public function testFormKeepsLeadingSpaces(): void
+    {
+        $client = static::createClient();
+        $client->request('POST', $this->url($client, 'form'), ['article' => [
+            'title' => 'T',
+            'body' => "  - one\r\n  - two\r\n",
+            'comment' => "  - red\r\n  - blue\r\n",
+        ]]);
+
+        self::assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        self::assertMatchesRegularExpression('#<li>one</li>\s*<li>two</li>#', $html);
+        self::assertMatchesRegularExpression('#<li>red</li>\s*<li>blue</li>#', $html);
+    }
+
+    public function testFormRejectsAWhitespaceOnlyBody(): void
+    {
+        $client = static::createClient();
+        $client->request('POST', $this->url($client, 'form'), ['article' => ['title' => 'T', 'body' => " \u{A0}\r\n "]]);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('This value should not be blank', (string) $client->getResponse()->getContent());
+    }
+
     public function testFormRejectsBlankFields(): void
     {
         $client = static::createClient();
