@@ -10,7 +10,7 @@
 //   `.highlighted`, and token spans that cross a line end are reopened. Blocks
 //   a server highlighter already numbered (`.hl-gutter`) are left alone.
 // - A copy button in the top-right corner of the code, shown on hover and
-//   focus; the copy leaves out every gutter number. A block with a fence title
+//   focus; the copy leaves out gutter numbers and callout markers. A block with a fence title
 //   gets a header bar with the title and the language; a block without one
 //   shows the language in that corner, where it gives way to the button.
 
@@ -35,6 +35,9 @@ function selectedLines(value, count) {
     return selected;
 }
 
+// A line break that ends the last line and opens no new one, also inside a token span.
+const FINAL_BREAK = /\n(?:<\/span>)*$/;
+
 function splitLines(html) {
     const lines = [];
     const open = [];
@@ -56,8 +59,7 @@ function splitLines(html) {
             current += token;
         }
     }
-    // A trailing line break ends the last line; it opens no new one.
-    if (!html.endsWith('\n')) {
+    if (!FINAL_BREAK.test(html)) {
         lines.push(current);
     }
     return lines;
@@ -77,11 +79,11 @@ function highlightKeepingCallouts(code, highlight) {
         markers[index] = match ? match[0] : '';
         return match ? line.slice(0, -match[0].length) : line;
     });
-    code.innerHTML = lines.join('\n') + (html.endsWith('\n') ? '\n' : '');
+    code.innerHTML = lines.join('\n') + (FINAL_BREAK.test(html) ? '\n' : '');
     highlight(code);
     const highlighted = code.innerHTML;
     code.innerHTML = splitLines(highlighted).map((line, index) => line + (markers[index] ?? '')).join('\n')
-        + (highlighted.endsWith('\n') ? '\n' : '');
+        + (FINAL_BREAK.test(highlighted) ? '\n' : '');
 }
 
 export function applyCodeLines(root) {
@@ -105,7 +107,7 @@ export function applyCodeLines(root) {
 
 export function codeText(code) {
     const copy = code.cloneNode(true);
-    copy.querySelectorAll('.hl-gutter').forEach((gutter) => gutter.remove());
+    copy.querySelectorAll('.hl-gutter, b.callout').forEach((marker) => marker.remove());
     // applyCodeLines already took out the line break that ends the block.
     return code.dataset.carveLines === 'done' ? copy.textContent : copy.textContent.replace(/\n$/, '');
 }
