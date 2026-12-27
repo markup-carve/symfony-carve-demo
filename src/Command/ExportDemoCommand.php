@@ -67,9 +67,8 @@ final class ExportDemoCommand extends Command
 
         // Filesystem throws when a write fails; a partial export must not block the next run.
         $files = new Filesystem();
-        $files->mkdir(dirname($target));
         // Exclusive, so that the cleanup below only removes what this run created.
-        if (! @mkdir($target)) {
+        if (! @mkdir($target, 0777, true)) {
             throw new RuntimeException("Could not create the output directory: {$target}");
         }
         try {
