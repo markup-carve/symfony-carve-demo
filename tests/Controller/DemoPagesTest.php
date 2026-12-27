@@ -7,6 +7,7 @@ namespace App\Tests\Controller;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Crawler;
 
 final class DemoPagesTest extends WebTestCase
 {
@@ -176,6 +177,39 @@ final class DemoPagesTest extends WebTestCase
         self::assertMatchesRegularExpression('#id="extensions-off">.*?<span class="ext-wiki">Getting Started</span>#s', $html);
         self::assertStringContainsString('<h2>Linking <a href="#Linking" class="permalink" aria-label="Permalink">#</a></h2>', $html);
         self::assertStringContainsString('<a href="https://markup-carve.github.io/carve/">https://markup-carve.github.io/carve/</a>', $html);
+    }
+
+    public function testPermalinksPointAtTheHeadingBesideThem(): void
+    {
+        $crawler = new Crawler($this->page('extensions'));
+
+        $links = $crawler->filter('#extensions-permalinks-rendered a.permalink');
+        self::assertCount(2, $links);
+        foreach ($links->extract(['href']) as $href) {
+            $targets = $crawler->filterXPath(sprintf('//*[@id="%s"]', substr($href, 1)));
+            self::assertCount(1, $targets, $href);
+            self::assertNotNull($targets->closest('#extensions-permalinks-rendered'));
+        }
+    }
+
+    public function testDynamicAdmonitionIsNamedByItsOwnTitle(): void
+    {
+        $crawler = new Crawler($this->page('includes'));
+
+        $id = $crawler->filter('#includes-dynamic aside')->attr('aria-labelledby');
+        self::assertSame('Account status', $crawler->filterXPath(sprintf('//*[@id="%s"]', $id))->first()->text());
+    }
+
+    public function testServiceExampleDefinesItsSource(): void
+    {
+        self::assertStringContainsString('$source = "= Hello *world*\n";', $this->page('service'));
+    }
+
+    public function testTwigToolsExampleLoopsOverTheHeadings(): void
+    {
+        $html = $this->page('twig_tools');
+        self::assertStringNotContainsString('doc.toc }}', $html);
+        self::assertStringContainsString('{% for entry in doc.toc %}', $html);
     }
 
     public function testFormShowsTheValidatedEditor(): void

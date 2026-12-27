@@ -220,7 +220,8 @@ class DemoController extends AbstractController
         // A host resolver goes straight to the engine; the bundle's own include path is the file resolver.
         $dynamicSource = $this->source('samples/account-overview.crv');
         $options = new Options(includes: new Includes($snippetResolver));
-        $dynamic = Carve::renderWithDiagnostics($dynamicSource, $options);
+        // The prefix keeps this card's ids apart from the file examples above it.
+        $dynamic = Carve::renderWithDiagnostics($dynamicSource, new Options(includes: new Includes($snippetResolver), idPrefix: 'account-'));
 
         return $this->render('demo/file_includes.html.twig', [
             'include_root' => substr((string) $carve->getIncludeRoot(), strlen($this->projectDir) + 1),
@@ -303,13 +304,15 @@ class DemoController extends AbstractController
     public function extensions(CarveRenderer $carve): Response
     {
         $source = $this->source('samples/extensions.crv');
+        // The page renders this document four times; only the permalinks example needs its heading ids.
+        $noIds = ['heading_ids' => 'off'];
         $permalinks = new CarveRenderer(extensions: [['type' => 'heading_permalinks', 'symbol' => '#'], 'autolink']);
 
         return $this->render('demo/extensions.html.twig', [
             'source' => $source,
-            'html' => $carve->render($source),
-            'static_html' => $carve->withOptions(['mode' => 'static'])->render($source),
-            'plain_html' => (new CarveRenderer())->render($source),
+            'html' => $carve->withOptions($noIds)->render($source),
+            'static_html' => $carve->withOptions(['mode' => 'static'] + $noIds)->render($source),
+            'plain_html' => (new CarveRenderer())->withOptions($noIds)->render($source),
             'permalinks_html' => $permalinks->render($source),
         ]);
     }

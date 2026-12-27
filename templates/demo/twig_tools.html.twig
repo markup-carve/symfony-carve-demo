@@ -7,7 +7,8 @@
         <h2>Twig tools</h2>
         <p class="lead">Besides rendering, the Twig extension exposes the document metadata, the formatter and the linter.</p>
         <pre><code>{{ '{% set doc = carve_document(article) %}' }}
-{{ '{{ doc.html|raw }}  {{ doc.toc }}  {{ doc.meta(\'title\') }}' }}
+{{ '{{ doc.html|raw }}  {{ doc.meta(\'title\') }}' }}
+{{ '{% for entry in doc.toc %}<a href="#{{ entry.id }}">{{ entry.text }}</a>{% endfor %}' }}
 {{ '{{ source|carve_format }}  {{ source|carve_format(true) }}' }}
 {{ '{% for finding in carve_lint(source) %}...{% endfor %}' }}</code></pre>
     </div>
