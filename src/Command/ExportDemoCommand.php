@@ -61,7 +61,8 @@ final class ExportDemoCommand extends Command
         if (str_starts_with($outputArgument, '/') || str_contains($outputArgument, '..')) {
             throw new RuntimeException('The output must be a relative path inside the project.');
         }
-        $target = Path::canonicalize($this->projectDir.'/'.$outputArgument);
+        // The leading ./ keeps canonicalize() from expanding a ~ to the home directory.
+        $target = $this->projectDir.'/'.Path::canonicalize('./'.$outputArgument);
         if (file_exists($target)) {
             throw new RuntimeException("Output directory already exists: {$target}");
         }
