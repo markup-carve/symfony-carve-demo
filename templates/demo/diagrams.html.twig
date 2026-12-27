@@ -146,20 +146,32 @@
             // WaveDrom: JSON spec -> <script type="WaveDrom"> then ProcessAll().
             try {
                 if (window.WaveDrom) {
-                    var found = false;
+                    var drawings = [];
+                    var failed = typeof WaveDrom.ProcessAll !== 'function';
                     document.querySelectorAll(scope + '.wavedrom').forEach(function (pre) {
                         try {
                             JSON.parse(pre.textContent); // validate before swapping
                             var s = document.createElement('script');
                             s.type = 'WaveDrom';
                             s.textContent = pre.textContent;
-                            pre.replaceWith(s);
-                            found = true;
+                            var target = document.createElement('div');
+                            target.appendChild(s);
+                            pre.parentNode.insertBefore(target, pre);
+                            drawings.push({ pre: pre, target: target });
                         } catch (e) { console.error('wavedrom parse', e); }
                     });
-                    if (found && typeof WaveDrom.ProcessAll === 'function') {
-                        WaveDrom.ProcessAll();
+                    if (drawings.length > 0 && !failed) {
+                        try {
+                            WaveDrom.ProcessAll();
+                        } catch (e) { failed = true; console.error('wavedrom render', e); }
                     }
+                    drawings.forEach(function (drawing) {
+                        if (!failed && drawing.target.querySelector('svg')) {
+                            drawing.pre.remove();
+                        } else {
+                            drawing.target.remove();
+                        }
+                    });
                 }
             } catch (e) { console.error('wavedrom', e); }
 
@@ -167,12 +179,15 @@
             try {
                 if (window.Chart) {
                     document.querySelectorAll(scope + '.chart').forEach(function (pre) {
+                        var canvas = document.createElement('canvas');
                         try {
                             var cfg = JSON.parse(pre.textContent);
-                            var canvas = document.createElement('canvas');
-                            pre.replaceWith(canvas);
+                            // Chart.js only logs a missing context, it does not throw.
+                            if (!canvas.getContext('2d')) { throw new Error('no 2d context'); }
+                            pre.parentNode.insertBefore(canvas, pre);
                             new Chart(canvas, cfg);
-                        } catch (e) { console.error('chart render', e); }
+                            pre.remove();
+                        } catch (e) { canvas.remove(); console.error('chart render', e); }
                     });
                 }
             } catch (e) { console.error('chart', e); }
@@ -181,12 +196,12 @@
             try {
                 if (window.ABCJS) {
                     document.querySelectorAll(scope + '.abc').forEach(function (pre) {
+                        var target = document.createElement('div');
                         try {
-                            var src = pre.textContent;
-                            var target = document.createElement('div');
-                            pre.replaceWith(target);
-                            ABCJS.renderAbc(target, src, { responsive: 'resize' });
-                        } catch (e) { console.error('abc render', e); }
+                            pre.parentNode.insertBefore(target, pre);
+                            ABCJS.renderAbc(target, pre.textContent, { responsive: 'resize' });
+                            pre.remove();
+                        } catch (e) { target.remove(); console.error('abc render', e); }
                     });
                 }
             } catch (e) { console.error('abc', e); }

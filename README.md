@@ -199,10 +199,12 @@ The Console page runs each of them and shows the output.
 
 ```bash
 composer test
+node --test tests/js/*.test.mjs
 ```
 
 The suite requests every page, posts the form with valid and invalid input, checks the feature coverage, and
-checks every Carve source in `content/`.
+checks every Carve source in `content/`. The second command tests the browser scripts and needs Node.js 22 or
+newer.
 
 ## How it is wired
 

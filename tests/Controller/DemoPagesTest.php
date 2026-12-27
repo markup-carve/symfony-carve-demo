@@ -178,6 +178,11 @@ final class DemoPagesTest extends WebTestCase
         self::assertStringContainsString('<a href="https://markup-carve.github.io/carve/">https://markup-carve.github.io/carve/</a>', $html);
     }
 
+    public function testCodeLinesWorkWithoutHighlightJs(): void
+    {
+        self::assertStringContainsString('window.hljs ? ', $this->page('code_lines'));
+    }
+
     public function testFormShowsTheValidatedEditor(): void
     {
         $html = $this->page('form');
