@@ -13,7 +13,7 @@ The demo runs on the released symfony-carve 0.2.1 and carve-php 0.2.2.
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.2+ with the `dom` extension (for HTML import)
 - Composer
 
 ## Installation
@@ -202,9 +202,9 @@ composer test
 node --test tests/js/*.test.mjs
 ```
 
-The suite requests every page, posts the form with valid and invalid input, checks the feature coverage, and
-checks every Carve source in `content/`. The second command tests the browser scripts and needs Node.js
-22.7 or newer.
+The suite requests every page, posts the form with valid and invalid input, and checks the feature coverage, the
+static export and every Carve source in `content/`.
+The second command tests the browser scripts and needs Node.js 22.7 or newer.
 
 ## How it is wired
 

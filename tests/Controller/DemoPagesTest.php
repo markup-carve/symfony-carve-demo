@@ -7,6 +7,7 @@ namespace App\Tests\Controller;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\DomCrawler\Crawler;
 
 final class DemoPagesTest extends WebTestCase
 {
@@ -183,6 +184,39 @@ final class DemoPagesTest extends WebTestCase
         self::assertStringContainsString('window.hljs ? ', $this->page('code_lines'));
     }
 
+    public function testPermalinksPointAtTheHeadingBesideThem(): void
+    {
+        $crawler = new Crawler($this->page('extensions'));
+
+        $links = $crawler->filter('#extensions-permalinks-rendered a.permalink');
+        self::assertCount(2, $links);
+        foreach ($links->extract(['href']) as $href) {
+            $targets = $crawler->filterXPath(sprintf('//*[@id="%s"]', substr($href, 1)));
+            self::assertCount(1, $targets, $href);
+            self::assertNotNull($targets->closest('#extensions-permalinks-rendered'));
+        }
+    }
+
+    public function testDynamicAdmonitionIsNamedByItsOwnTitle(): void
+    {
+        $crawler = new Crawler($this->page('includes'));
+
+        $id = $crawler->filter('#includes-dynamic aside')->attr('aria-labelledby');
+        self::assertSame('Account status', $crawler->filterXPath(sprintf('//*[@id="%s"]', $id))->first()->text());
+    }
+
+    public function testServiceExampleDefinesItsSource(): void
+    {
+        self::assertStringContainsString('$source = "= Hello *world*\n";', $this->page('service'));
+    }
+
+    public function testTwigToolsExampleLoopsOverTheHeadings(): void
+    {
+        $code = (new Crawler($this->page('twig_tools')))->filter('pre code')->first()->text(normalizeWhitespace: false);
+        self::assertStringNotContainsString('doc.toc }}', $code);
+        self::assertStringContainsString('{% for entry in doc.toc %}<a href="#{{ entry.id }}">{{ entry.text }}</a>{% endfor %}', $code);
+    }
+
     public function testFormShowsTheValidatedEditor(): void
     {
         $html = $this->page('form');
@@ -204,6 +238,30 @@ final class DemoPagesTest extends WebTestCase
         $html = (string) $client->getResponse()->getContent();
         self::assertStringContainsString('Preview: Hello', $html);
         self::assertStringContainsString('<p>A <em>short</em> comment.</p>', $html);
+    }
+
+    public function testFormKeepsLeadingSpaces(): void
+    {
+        $client = static::createClient();
+        $client->request('POST', $this->url($client, 'form'), ['article' => [
+            'title' => 'T',
+            'body' => "  - one\r\n  - two\r\n",
+            'comment' => "  - red\r\n  - blue\r\n",
+        ]]);
+
+        self::assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        self::assertMatchesRegularExpression('#<li>one</li>\s*<li>two</li>#', $html);
+        self::assertMatchesRegularExpression('#<li>red</li>\s*<li>blue</li>#', $html);
+    }
+
+    public function testFormRejectsAWhitespaceOnlyBody(): void
+    {
+        $client = static::createClient();
+        $client->request('POST', $this->url($client, 'form'), ['article' => ['title' => 'T', 'body' => " \u{A0}\r\n "]]);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('This value should not be blank', (string) $client->getResponse()->getContent());
     }
 
     public function testFormRejectsBlankFields(): void

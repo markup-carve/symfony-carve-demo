@@ -10,9 +10,12 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Filesystem\Path;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\RouterInterface;
+use Throwable;
 
 #[AsCommand(name: 'demo:export', description: 'Export the declared demo pages as a static site')]
 final class ExportDemoCommand extends Command
@@ -58,13 +61,36 @@ final class ExportDemoCommand extends Command
         if (str_starts_with($outputArgument, '/') || str_contains($outputArgument, '..')) {
             throw new RuntimeException('The output must be a relative path inside the project.');
         }
-        $target = $this->projectDir.'/'.trim($outputArgument, '/');
-        if (is_dir($target)) {
+        // The leading ./ keeps canonicalize() from expanding a ~ to the home directory.
+        $target = $this->projectDir.'/'.Path::canonicalize('./'.$outputArgument);
+        if (file_exists($target)) {
             throw new RuntimeException("Output directory already exists: {$target}");
         }
-        mkdir($target, 0777, true);
-        file_put_contents($target.'/.nojekyll', '');
 
+        // Filesystem throws when a write fails; a partial export must not block the next run.
+        $files = new Filesystem();
+        // Exclusive, so that the cleanup below only removes what this run created.
+        if (! @mkdir($target, 0777, true)) {
+            throw new RuntimeException("Could not create the output directory: {$target}");
+        }
+        try {
+            $files->dumpFile($target.'/.nojekyll', '');
+            $this->exportPages($pages, $routes, $target, $files, $output);
+            $files->copy($this->projectDir.'/public/diagram.svg', $target.'/diagram.svg');
+        } catch (Throwable $exception) {
+            $files->remove($target);
+            throw $exception;
+        }
+
+        return Command::SUCCESS;
+    }
+
+    /**
+     * @param array<string, string> $pages
+     * @param array<string, string> $routes
+     */
+    private function exportPages(array $pages, array $routes, string $target, Filesystem $files, OutputInterface $output): void
+    {
         foreach ($pages as $name => $mode) {
             if (! in_array($mode, ['static', 'browser-enhanced', 'local-only'], true)) {
                 throw new RuntimeException("Unknown mode for {$name}: {$mode}");
@@ -81,16 +107,9 @@ final class ExportDemoCommand extends Command
                 (string) $response->getContent(),
             );
             $directory = $path === '/' ? $target : $target.$path;
-            if (! is_dir($directory)) {
-                mkdir($directory, 0777, true);
-            }
-            file_put_contents($directory.'/index.html', $html);
+            $files->dumpFile($directory.'/index.html', $html);
             $output->writeln("{$path} [{$mode}]");
         }
-
-        copy($this->projectDir.'/public/diagram.svg', $target.'/diagram.svg');
-
-        return Command::SUCCESS;
     }
 
     /** @return array<string, string> */
