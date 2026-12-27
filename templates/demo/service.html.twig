@@ -10,6 +10,7 @@
 
 public function show(CarveRenderer $carve): Response
 {
+    $source = "= Hello *world*\n";
     $html = $carve->render($source);              // HTML string
     $result = $carve->renderResult($source);      // RenderedCarve: html, toc(), meta()
     $tree = $carve->parse($source);               // readonly Ast\Node\Document, AST 3.0
