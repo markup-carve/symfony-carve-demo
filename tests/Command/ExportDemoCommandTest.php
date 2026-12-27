@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Command;
 
 use App\Command\ExportDemoCommand;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use Symfony\Component\Console\Command\Command;
@@ -34,17 +35,20 @@ final class ExportDemoCommandTest extends TestCase
         (new Filesystem())->remove($this->project);
     }
 
-    public function testAFailedExportDoesNotBlockTheNextRun(): void
+    #[TestWith(['dist'])]
+    #[TestWith(['dist/.'])]
+    #[TestWith(['./dist//'])]
+    public function testAFailedExportDoesNotBlockTheNextRun(string $output): void
     {
         try {
-            $this->export(formStatus: 500);
+            $this->export(formStatus: 500, output: $output);
             self::fail('The export must fail.');
         } catch (RuntimeException $exception) {
             self::assertSame('/form returned 500', $exception->getMessage());
         }
         self::assertDirectoryDoesNotExist($this->project.'/dist');
 
-        self::assertSame(Command::SUCCESS, $this->export());
+        self::assertSame(Command::SUCCESS, $this->export(output: $output));
         self::assertStringEqualsFile($this->project.'/dist/form/index.html', '<a href="/base/x">x</a>');
         self::assertFileExists($this->project.'/dist/index.html');
         self::assertFileExists($this->project.'/dist/diagram.svg');
@@ -80,7 +84,7 @@ final class ExportDemoCommandTest extends TestCase
         self::assertStringContainsString('no index.html', implode("\n", $output));
     }
 
-    private function export(int $formStatus = 200): int
+    private function export(int $formStatus = 200, string $output = 'dist'): int
     {
         $kernel = $this->createStub(HttpKernelInterface::class);
         $kernel->method('handle')->willReturnCallback(static fn ($request): Response => new Response(
@@ -93,6 +97,6 @@ final class ExportDemoCommandTest extends TestCase
         $router = $this->createStub(RouterInterface::class);
         $router->method('getRouteCollection')->willReturn($routes);
 
-        return (new CommandTester(new ExportDemoCommand($kernel, $router, $this->project, true, '/base')))->execute([]);
+        return (new CommandTester(new ExportDemoCommand($kernel, $router, $this->project, true, '/base')))->execute(['output' => $output]);
     }
 }

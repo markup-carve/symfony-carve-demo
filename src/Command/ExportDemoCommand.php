@@ -11,6 +11,7 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\Filesystem\Path;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\RouterInterface;
@@ -60,7 +61,7 @@ final class ExportDemoCommand extends Command
         if (str_starts_with($outputArgument, '/') || str_contains($outputArgument, '..')) {
             throw new RuntimeException('The output must be a relative path inside the project.');
         }
-        $target = $this->projectDir.'/'.trim($outputArgument, '/');
+        $target = Path::canonicalize($this->projectDir.'/'.$outputArgument);
         if (file_exists($target)) {
             throw new RuntimeException("Output directory already exists: {$target}");
         }
