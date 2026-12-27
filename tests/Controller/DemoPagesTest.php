@@ -207,9 +207,9 @@ final class DemoPagesTest extends WebTestCase
 
     public function testTwigToolsExampleLoopsOverTheHeadings(): void
     {
-        $html = $this->page('twig_tools');
-        self::assertStringNotContainsString('doc.toc }}', $html);
-        self::assertStringContainsString('{% for entry in doc.toc %}', $html);
+        $code = (new Crawler($this->page('twig_tools')))->filter('pre code')->first()->text(normalizeWhitespace: false);
+        self::assertStringNotContainsString('doc.toc }}', $code);
+        self::assertStringContainsString('{% for entry in doc.toc %}<a href="#{{ entry.id }}">{{ entry.text }}</a>{% endfor %}', $code);
     }
 
     public function testFormShowsTheValidatedEditor(): void
