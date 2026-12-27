@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use MarkupCarve\SymfonyCarve\Validator\ValidCarve;
+use Symfony\Component\Form\Util\StringUtil;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
@@ -15,7 +16,7 @@ class Article
     #[Assert\NotBlank]
     private string $title = '';
 
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(normalizer: [StringUtil::class, 'trim'])]
     #[ValidCarve(strict: true, lint: true, maxLength: 5000)]
     private string $body = '';
 

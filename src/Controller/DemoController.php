@@ -25,6 +25,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Form\Util\StringUtil;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -331,7 +332,7 @@ class DemoController extends AbstractController
             $preview = [
                 'title' => $article->getTitle(),
                 'body_html' => $carve->render($article->getBody()),
-                'comment_html' => $article->getComment() !== null && $article->getComment() !== ''
+                'comment_html' => StringUtil::trim($article->getComment() ?? '') !== ''
                     ? $carve->withOptions(['profile' => 'comment'])->render($article->getComment())
                     : null,
             ];

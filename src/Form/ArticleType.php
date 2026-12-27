@@ -24,11 +24,14 @@ class ArticleType extends AbstractType
             ->add('body', TextareaType::class, [
                 'label' => 'Body (Carve markup, strict and lint-clean)',
                 'empty_data' => '',
+                // Leading spaces are structure in Carve.
+                'trim' => false,
                 'attr' => ['rows' => 12],
             ])
             ->add('comment', TextareaType::class, [
                 'label' => 'Comment (optional, comment profile, at most 500 characters)',
                 'required' => false,
+                'trim' => false,
                 'attr' => ['rows' => 5],
             ])
             ->add('render', SubmitType::class, [
