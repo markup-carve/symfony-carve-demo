@@ -45,6 +45,9 @@ jobs:
       - name: Run the page and feature tests
         run: vendor/bin/phpunit
 
+      - name: Run the browser script tests
+        run: node --test tests/js/*.test.mjs
+
       - name: Smoke-test every route through the built-in server
         run: |
           php -S 127.0.0.1:8000 -t public &

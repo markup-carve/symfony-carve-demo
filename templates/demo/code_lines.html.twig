@@ -37,6 +37,9 @@
     <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11/build/highlight.min.js"></script>
     <script type="module">
         {% include 'demo/carve-code-blocks.js' %}
-        enhanceCodeBlocks(document.getElementById('code-lines-output'), (el) => window.hljs.highlightElement(el));
+        enhanceCodeBlocks(
+            document.getElementById('code-lines-output'),
+            window.hljs ? (el) => window.hljs.highlightElement(el) : null,
+        );
     </script>
 {% endblock %}
