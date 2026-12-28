@@ -33,6 +33,15 @@ final class DemoPagesTest extends WebTestCase
         self::assertStringNotContainsString('class="exception', $html);
     }
 
+    #[DataProvider('routes')]
+    public function testHeadingIdsAreUniqueOnEveryPage(string $route): void
+    {
+        $crawler = new Crawler($this->page($route));
+
+        $ids = $crawler->filter('section[id], h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]')->extract(['id']);
+        self::assertSame(array_values(array_unique($ids)), $ids);
+    }
+
     public function testTwigFilterRendersWithAndWithoutOptions(): void
     {
         $html = $this->page('twig_filter');

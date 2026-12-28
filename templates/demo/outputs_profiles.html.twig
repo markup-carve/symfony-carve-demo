@@ -53,11 +53,11 @@ $comments = new CarveRenderer(profile: 'comment');</code></pre>
         <p><code>profile</code> accepts <code>full</code>, <code>article</code>, <code>comment</code> and <code>minimal</code>.
             A construct a profile does not allow falls back to text.</p>
         <div class="columns">
-            {% for name, profile_html in profiles %}
+            {% for name, profile in profiles %}
                 <div class="profile-output" id="profile-{{ name }}">
                     <div class="label">{{ name }}</div>
-                    <div class="rendered carve">{{ profile_html|raw }}</div>
-                    <pre><code>{{ profile_html }}</code></pre>
+                    <div class="rendered carve">{{ profile.preview|raw }}</div>
+                    <pre><code>{{ profile.html }}</code></pre>
                 </div>
             {% endfor %}
         </div>
