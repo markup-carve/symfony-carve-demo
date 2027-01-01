@@ -50,7 +50,7 @@ the bundle gains a Twig filter or function, a service method, a command or a con
 | Outputs & Profiles | `/outputs-profiles` | HTML, plain text, Markdown and ANSI, `renderFileAs()`, the four profiles, `carve_text` and `carve_markdown` |
 | Render Options | `/options` | `heading_ids`, `sections`, `source_lines`, `roundtrip`, `smart_typography`, `soft_break_mode`, `mode`, `symbols`, `labels` and the render cache |
 | Extensions | `/extensions` | `tabs` and `wikilinks`, static mode, and the `heading_permalinks` and `autolink` shortcuts |
-| Live Editor | `/form` | A form validated by `ValidCarve` (`strict`, `lint`, `preset`, `maxLength`) with a rendered preview |
+| Live Editor | `/form` | A form validated by `ValidCarve` (`strict`, `lint`, `preset`, `maxLength`) with a rendered preview, one `id_prefix` per field |
 | Safe Output | `/safe-mode` | `raw_html` and `url_policy` against an XSS payload |
 | Syntax | `/syntax` | A gallery of Carve 0.2 constructs, including long arrow punctuation, snippets, the leaf extension line, typed metadata blocks and the glued div name |
 | Diagrams | `/diagrams` | The `diagrams` option turning fences into hydration elements, with all eight presets drawn live in the browser |
@@ -67,7 +67,7 @@ See the [screenshot gallery](docs/screenshots/) for Includes, diagrams, Twig, th
 ```twig
 {# filter, with optional per-call render options #}
 {{ article.body|carve }}
-{{ comment.body|carve({profile: 'comment'}) }}
+{{ comment.body|carve({profile: 'comment', id_prefix: 'comment-' ~ comment.id ~ '-'}) }}
 
 {# function #}
 {{ carve('= Inline /snippet/') }}
@@ -139,6 +139,10 @@ carve:
 | `include_root` | `null` | Absolute root for file includes and `carve_file()`. |
 | `lint.rules` | `{}` | Lint rule ids turned `on` or `off` for every lint entry point. |
 | `cache` | off | Cache rendered HTML in a cache pool. Set `version` when an extension holds a closure. |
+
+`id_prefix` is a per-call option without a configuration key. It goes before every id and every link to one, so
+several texts on a page keep their headings, footnotes and labels apart. `tests/Controller/PageReferencesTest.php`
+checks that no demo page has an id twice or a link or label without a target.
 
 ### Diagrams
 
