@@ -9,7 +9,7 @@ A runnable Symfony application demonstrating the
 
 Carve is a lightweight markup language for structured documents, with clear, consistent syntax.
 
-The demo runs on the released symfony-carve 0.2.1 and carve-php 0.2.2.
+The demo runs on the released symfony-carve 0.2.3 and carve-php 0.2.4.
 
 ## Requirements
 
@@ -34,7 +34,7 @@ Then open <http://localhost:8000>.
 
 ## What the demo shows
 
-Every public feature of symfony-carve 0.2.1 is shown on a page, and `tests/FeatureCoverageTest.php` fails when
+Every public feature of symfony-carve 0.2.3 is shown on a page, and `tests/FeatureCoverageTest.php` fails when
 the bundle gains a Twig filter or function, a service method, a command or a config key that no page uses.
 
 | Page | Route | Demonstrates |
@@ -44,11 +44,11 @@ the bundle gains a Twig filter or function, a service method, a command or a con
 | Twig Function | `/twig-function` | `{{ carve(source) }}` and `{{ carve_file('parts/checklist.crv') }}` |
 | Twig Tools | `/twig-tools` | `carve_document()` (table of contents, frontmatter `meta()`), `carve_format`, `carve_lint()` |
 | Service | `/service` | `CarveRenderer`: `render()`, `renderResult()`, `parse()`, `withOptions()`; typed AST 3.0 with node `id` fields and enum-based direct engine options |
-| CarveTools | `/tools` | `format()`, `isFormatted()`, `lint()` with and without an include root, import from HTML, Markdown and Djot |
+| CarveTools | `/tools` | `format()`, `isFormatted()`, `lint()` with and without an include root, import from HTML, Markdown and Djot, `importResult()` with its warnings |
 | Console | `/console` | `carve:render`, `carve:fmt`, `carve:lint`, `carve:convert`, each run while the page renders |
 | Includes | `/includes` | `renderFileWithReport()`, `renderFileAs()`, `getIncludeRoot()`, include warnings, a named region, code and CSV includes narrowed with `@rows` and `@cols`, and a typed host `IncludeResolver` |
 | Outputs & Profiles | `/outputs-profiles` | HTML, plain text, Markdown and ANSI, `renderFileAs()`, the four profiles, `carve_text` and `carve_markdown` |
-| Render Options | `/options` | `heading_ids`, `sections`, `source_lines`, `smart_typography`, `soft_break_mode`, `mode`, `symbols`, `labels` and the render cache |
+| Render Options | `/options` | `heading_ids`, `sections`, `source_lines`, `roundtrip`, `smart_typography`, `soft_break_mode`, `mode`, `symbols`, `labels` and the render cache |
 | Extensions | `/extensions` | `tabs` and `wikilinks`, static mode, and the `heading_permalinks` and `autolink` shortcuts |
 | Live Editor | `/form` | A form validated by `ValidCarve` (`strict`, `lint`, `preset`, `maxLength`) with a rendered preview |
 | Safe Output | `/safe-mode` | `raw_html` and `url_policy` against an XSS payload |
@@ -107,11 +107,13 @@ carve:
     sections: true
     heading_ids: keep-case
     source_lines: false
+    roundtrip: false
     smart_typography: true
     soft_break_mode: newline
     symbols: { carve: '🪶', tm: '™' }
     labels: {}
     include_root: '%kernel.project_dir%/content'
+    lint: { rules: {} }
     extensions:
         - tabs
         - { type: wikilinks, url_template: 'https://github.com/markup-carve/symfony-carve/wiki/{page}' }
@@ -128,12 +130,14 @@ carve:
 | `sections` | `true` | Wrap each heading and its content in `<section>`. |
 | `heading_ids` | `keep-case` | `off`, `keep-case`, `lower`, `ascii`, `ascii-lower`, `ascii-strict`, `ascii-strict-lower`. |
 | `source_lines` | `false` | Add `data-source-line` attributes. |
+| `roundtrip` | `false` | Add what an HTML or Markdown import needs to rebuild the Carve source. |
 | `smart_typography` | `true` | Curly quotes, dashes and ellipsis. |
 | `soft_break_mode` | `newline` | How a line break inside a paragraph renders: `newline`, `space` or `br`. |
 | `symbols`, `labels` | `{}` | Engine maps for `:name:` symbols and built-in labels. |
 | `extensions` | `[]` | Carve extension objects or the shortcuts `tabs`, `wikilinks`, `heading_permalinks`, `autolink`, `mermaid`, `plantuml`. |
 | `diagrams` | `[]` | Diagram fence presets. The enum spells Vega-Lite `vega_lite`; the fence word is `vega-lite`. |
 | `include_root` | `null` | Absolute root for file includes and `carve_file()`. |
+| `lint.rules` | `{}` | Lint rule ids turned `on` or `off` for every lint entry point. |
 | `cache` | off | Cache rendered HTML in a cache pool. Set `version` when an extension holds a closure. |
 
 ### Diagrams

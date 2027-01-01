@@ -97,6 +97,21 @@ final class DemoPagesTest extends WebTestCase
         self::assertStringContainsString('An /imported/ paragraph.', $html);
     }
 
+    public function testCarveToolsShowRuleStatesAndImportDiagnostics(): void
+    {
+        $crawler = new Crawler($this->page('tools'));
+
+        self::assertSame('1:1', $crawler->filter('#tools-lint-rules td')->first()->text());
+        self::assertSame('heading-marker-mixed', $crawler->filter('#tools-lint-rules code')->first()->text());
+        self::assertSame('Text with a script.', $crawler->filter('#tools-import-result pre')->text());
+        self::assertStringContainsString('import-element-dropped', $crawler->filter('#tools-import-result')->text());
+    }
+
+    public function testRenderOptionsShowTheRoundtripOption(): void
+    {
+        self::assertStringContainsString('&lt;section data-carve-generated-id id=&quot;Render-options&quot;&gt;', $this->page('options'));
+    }
+
     public function testMarkdownImportConvertsAGitHubFlavoredTable(): void
     {
         $html = $this->page('tools');

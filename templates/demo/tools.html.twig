@@ -13,10 +13,12 @@ $tools->format($source, alignTables: true);
 $tools->isFormatted($source);            // bool
 $tools->lint($source);                   // list of LintFinding
 $tools->lint($source, $includeRoot, 'page.crv');
+$tools->lint($source, rules: ['heading-marker-mixed' => 'on']);
 $tools->fromHtml($html);
 $tools->fromMarkdown($markdown);
 $tools->fromDjot($djot);
-$tools->import($input, 'gfm');           // html, markdown or gfm (GitHub Flavored), djot</code></pre>
+$tools->import($input, 'gfm');           // html, markdown or gfm (GitHub Flavored), djot
+$tools->importResult($html, 'html');     // source and diagnostics</code></pre>
     </div>
 
     <div class="card">
@@ -52,6 +54,14 @@ $tools->import($input, 'gfm');           // html, markdown or gfm (GitHub Flavor
                 <tr><td>{{ finding.line }}:{{ finding.column }}</td><td><code>{{ finding.rule }}</code></td><td>{{ finding.message }}</td></tr>
             {% endfor %}
         </table>
+        <p>Some style rules are off by default. <code>carve.lint.rules</code> turns a rule on or off everywhere, and the
+            <code>rules</code> argument does so for one call. <code>lint("= A\n\n## B\n", rules: ['heading-marker-mixed' => 'on'])</code>:</p>
+        <table class="facts" id="tools-lint-rules">
+            <tr><th>Line:column</th><th>Rule</th><th>Message</th></tr>
+            {% for finding in rule_findings %}
+                <tr><td>{{ finding.line }}:{{ finding.column }}</td><td><code>{{ finding.rule }}</code></td><td>{{ finding.message }}</td></tr>
+            {% endfor %}
+        </table>
     </div>
 
     <div class="card">
@@ -73,6 +83,13 @@ $tools->import($input, 'gfm');           // html, markdown or gfm (GitHub Flavor
             <tr><th>fromHtml('&lt;h2&gt;Hi&lt;/h2&gt;&lt;p&gt;An &lt;em&gt;imported&lt;/em&gt; paragraph.&lt;/p&gt;')</th><td><pre><code>{{ from_html }}</code></pre></td></tr>
             <tr><th>fromMarkdown("## Hi\n\nA **Markdown** paragraph.")</th><td><pre><code>{{ from_markdown }}</code></pre></td></tr>
             <tr><th>fromDjot("## Hi\n\nA _Djot_ paragraph.")</th><td><pre><code>{{ from_djot }}</code></pre></td></tr>
+        </table>
+        <p><code>importResult()</code> also names what Carve could not keep. For <code>{{ lossy_html }}</code>:</p>
+        <table class="facts" id="tools-import-result">
+            <tr><th>source</th><td><pre><code>{{ import_result.source }}</code></pre></td></tr>
+            {% for diagnostic in import_result.diagnostics %}
+                <tr><th>diagnostics</th><td><code>{{ diagnostic.code.value }}</code>: {{ diagnostic.message }} (<code>{{ diagnostic.foreignType }}</code>)</td></tr>
+            {% endfor %}
         </table>
     </div>
 {% endblock %}

@@ -165,6 +165,7 @@ class DemoController extends AbstractController
     {
         $unformatted = $this->source('samples/unformatted.crv');
         $lintSource = $this->source('samples/lint-findings.crv');
+        $lossyHtml = '<p>Text with a script.</p><script>alert(1)</script>';
         $imports = [];
         foreach (['html' => 'import/page.html', 'gfm' => 'import/legacy.md', 'djot' => 'import/note.djot'] as $from => $file) {
             $input = $this->source($file);
@@ -180,10 +181,13 @@ class DemoController extends AbstractController
             'lint_source' => $lintSource,
             'findings' => $tools->lint($lintSource),
             'include_findings' => $tools->lint($this->source('broken.crv'), $this->contentDir(), 'broken.crv'),
+            'rule_findings' => $tools->lint("= A\n\n## B\n", rules: ['heading-marker-mixed' => 'on']),
             'imports' => $imports,
             'from_html' => $tools->fromHtml('<h2>Hi</h2><p>An <em>imported</em> paragraph.</p>'),
             'from_markdown' => $tools->fromMarkdown("## Hi\n\nA **Markdown** paragraph.\n"),
             'from_djot' => $tools->fromDjot("## Hi\n\nA _Djot_ paragraph.\n"),
+            'lossy_html' => $lossyHtml,
+            'import_result' => $tools->importResult($lossyHtml, 'html'),
         ]);
     }
 
@@ -277,6 +281,7 @@ class DemoController extends AbstractController
             "heading_ids: 'off'" => [['heading_ids' => 'off'], 'No generated heading ids.'],
             'sections: false' => [['sections' => false], 'Headings without section wrappers; the id moves onto the heading.'],
             'source_lines: true' => [['source_lines' => true], 'Each block carries data-source-line.'],
+            'roundtrip: true' => [['roundtrip' => true], 'The HTML marks generated ids and keeps frontmatter, so an import rebuilds the Carve source.'],
             'smart_typography: false' => [['smart_typography' => false], 'Quotes, dashes and ellipsis stay as typed.'],
             "soft_break_mode: 'br'" => [['soft_break_mode' => 'br'], 'A line break inside a paragraph renders as <br>.'],
             "mode: 'static'" => [['mode' => 'static'], 'Static output for pages without scripts.'],

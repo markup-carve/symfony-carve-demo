@@ -8,6 +8,7 @@ carve:
     sections: true              # wrap each heading and its content in <section>
     heading_ids: keep-case      # off | keep-case | lower | ascii | ascii-lower | ascii-strict | ascii-strict-lower
     source_lines: false         # add data-source-line attributes
+    roundtrip: false            # keep what an HTML or Markdown import needs to rebuild the source
     smart_typography: true      # curly quotes, dashes, ellipsis
     soft_break_mode: newline    # newline | space | br: how a line break inside a paragraph renders
     symbols:                    # :name: symbol references
@@ -16,6 +17,9 @@ carve:
     labels: {}                  # engine label map, e.g. {admonitionNote: 'Hinweis'}
     renderers: {}               # host renderers keyed by extension name; a host entry overrides the automatic TOC renderers
     include_root: '%kernel.project_dir%/content'
+
+    lint:
+        rules: {}               # lint rule ids turned on or off, e.g. {heading-marker-mixed: on}
 
     # Extension shortcuts. Tabs and wiki links render through Carve extensions.
     extensions:
