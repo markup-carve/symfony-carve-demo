@@ -18,12 +18,12 @@
         <pre><code>{{ source }}</code></pre>
     </div>
 
-    <p>The same document is rendered four times on this page. Only the permalinks example at the end keeps its heading ids
-        (<code>heading_ids: 'off'</code> on the others), so each id exists once and the permalinks reach the right heading.</p>
+    <p>The same document is rendered four times on this page. The first three examples each set an
+        <code>id_prefix</code>, such as <code>configured-</code>, so each id exists once and every link and label reaches its own example.</p>
 
     <div class="columns">
         <div class="card">
-            <div class="label">With tabs and wikilinks (the configured service, heading ids off)</div>
+            <div class="label">With tabs and wikilinks (the configured service)</div>
             <div class="rendered carve" id="extensions-on">{{ html|raw }}</div>
             <pre><code>{{ html }}</code></pre>
         </div>

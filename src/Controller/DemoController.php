@@ -219,13 +219,13 @@ class DemoController extends AbstractController
     public function includes(CarveRenderer $carve, ConfigIncludeResolver $snippetResolver): Response
     {
         $path = $this->contentDir().'/main.crv';
-        $fileReport = $carve->renderFileWithReport($path);
-        $brokenReport = $carve->renderFileWithReport($this->contentDir().'/broken.crv');
+        // The page shows three separate texts, so each one gets its own id prefix.
+        $fileReport = $carve->withOptions(['id_prefix' => 'handbook-'])->renderFileWithReport($path);
+        $brokenReport = $carve->withOptions(['id_prefix' => 'broken-'])->renderFileWithReport($this->contentDir().'/broken.crv');
 
         // A host resolver goes straight to the engine; the bundle's own include path is the file resolver.
         $dynamicSource = $this->source('samples/account-overview.crv');
         $options = new Options(includes: new Includes($snippetResolver));
-        // The prefix keeps this card's ids apart from the file examples above it.
         $dynamic = Carve::renderWithDiagnostics($dynamicSource, new Options(includes: new Includes($snippetResolver), idPrefix: 'account-'));
 
         return $this->render('demo/file_includes.html.twig', [
@@ -254,8 +254,8 @@ class DemoController extends AbstractController
         foreach (['full', 'article', 'comment', 'minimal'] as $profile) {
             $profiles[$profile] = [
                 'html' => $carve->withOptions(['profile' => $profile])->render($source),
-                // The HTML card above already carries the heading id.
-                'preview' => $carve->withOptions(['profile' => $profile, 'heading_ids' => 'off'])->render($source),
+                // The page shows this text several times, so each preview gets its own id prefix.
+                'preview' => $carve->withOptions(['profile' => $profile, 'id_prefix' => $profile.'-'])->render($source),
             ];
         }
 
@@ -293,8 +293,8 @@ class DemoController extends AbstractController
                 'options' => $options,
                 'note' => $note,
                 'html' => $carve->withOptions($options)->render($source),
-                // Most variants give the heading the same id, so only a variant that sets heading_ids keeps it here.
-                'preview' => $carve->withOptions($options + ['heading_ids' => 'off'])->render($source),
+                // Most variants give the heading the same id, so each preview gets its own id prefix.
+                'preview' => $carve->withOptions($options + ['id_prefix' => 'variant-'.(count($rendered) + 1).'-'])->render($source),
             ];
         }
 
@@ -320,15 +320,14 @@ class DemoController extends AbstractController
     public function extensions(CarveRenderer $carve): Response
     {
         $source = $this->source('samples/extensions.crv');
-        // The page renders this document four times; only the permalinks example needs its heading ids.
-        $noIds = ['heading_ids' => 'off'];
+        // The page renders this document four times; only the permalinks example keeps the plain ids.
         $permalinks = new CarveRenderer(extensions: [['type' => 'heading_permalinks', 'symbol' => '#'], 'autolink']);
 
         return $this->render('demo/extensions.html.twig', [
             'source' => $source,
-            'html' => $carve->withOptions($noIds)->render($source),
-            'static_html' => $carve->withOptions(['mode' => 'static'] + $noIds)->render($source),
-            'plain_html' => (new CarveRenderer())->withOptions($noIds)->render($source),
+            'html' => $carve->withOptions(['id_prefix' => 'configured-'])->render($source),
+            'static_html' => $carve->withOptions(['mode' => 'static', 'id_prefix' => 'static-'])->render($source),
+            'plain_html' => (new CarveRenderer())->withOptions(['id_prefix' => 'plain-'])->render($source),
             'permalinks_html' => $permalinks->render($source),
         ]);
     }
@@ -346,9 +345,10 @@ class DemoController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $preview = [
                 'title' => $article->getTitle(),
-                'body_html' => $carve->render($article->getBody()),
+                // Without a prefix an id in the text could match a form field or the other text.
+                'body_html' => $carve->withOptions(['id_prefix' => 'body-'])->render($article->getBody()),
                 'comment_html' => StringUtil::trim($article->getComment() ?? '') !== ''
-                    ? $carve->withOptions(['profile' => 'comment'])->render($article->getComment())
+                    ? $carve->withOptions(['profile' => 'comment', 'id_prefix' => 'comment-'])->render($article->getComment())
                     : null,
             ];
         }
@@ -370,8 +370,8 @@ class DemoController extends AbstractController
             'escaped' => $carve->render($source),
             'trusted' => $carve->withOptions(['raw_html' => true])->render($source),
             'https_only' => $httpsOnly->render($source),
-            // The first card already carries the heading id.
-            'https_only_preview' => $httpsOnly->withOptions(['heading_ids' => 'off'])->render($source),
+            // The first card already uses the plain heading id.
+            'https_only_preview' => $httpsOnly->withOptions(['id_prefix' => 'https-'])->render($source),
         ]);
     }
 
@@ -401,15 +401,15 @@ class DemoController extends AbstractController
         $rendered = [];
         foreach (self::SYNTAX as $label => $file) {
             $source = $this->source('syntax/'.$file.'.crv');
-            $rendered[$label] = ['source' => $source, 'html' => $carve->render($source)];
+            $rendered[$label] = ['source' => $source, 'html' => $carve->withOptions(['id_prefix' => $file.'-'])->render($source)];
         }
         $literal = $this->source('syntax/inline-literal.crv');
         $glued = $this->source('samples/glued-div.crv');
 
         return $this->render('demo/syntax.html.twig', [
             'examples' => $rendered,
-            'inline_literal' => ['source' => $literal, 'html' => $carve->render($literal)],
-            'glued_div' => ['source' => $glued, 'html' => $carve->render($glued), 'formatted' => Carve::format($glued)],
+            'inline_literal' => ['source' => $literal, 'html' => $carve->withOptions(['id_prefix' => 'inline-literal-'])->render($literal)],
+            'glued_div' => ['source' => $glued, 'html' => $carve->withOptions(['id_prefix' => 'glued-div-'])->render($glued), 'formatted' => Carve::format($glued)],
         ]);
     }
 

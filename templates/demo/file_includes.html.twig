@@ -12,7 +12,10 @@
 
 $report = $carve->renderFileWithReport($path);   // value, dependencies, warnings
 $html = $carve->renderFile($path);
-$text = $carve->renderFileAs($path, 'text');      // html, text, markdown or ansi</code></pre>
+$text = $carve->renderFileAs($path, 'text');      // html, text, markdown or ansi
+
+// Several texts on one page: a prefix keeps their ids apart.
+$report = $carve->withOptions(['id_prefix' => 'handbook-'])->renderFileWithReport($path);</code></pre>
 
         <p><code>getIncludeRoot()</code>: <code>{{ include_root }}</code></p>
         <h2>File-backed content</h2>
@@ -40,8 +43,8 @@ $text = $carve->renderFileAs($path, 'text');      // html, text, markdown or ans
         <h2>Configuration-backed snippets</h2>
         <p>A host resolver (<code>App\Carve\ConfigIncludeResolver</code>, a Carve <code>IncludeResolver</code>) reads
             snippets from trusted application configuration. The same seam can query a database or another content store.
-            The bundle's own include path is the file resolver, so this card calls the engine directly. <code>idPrefix</code>
-            keeps its ids apart from the other examples on the page:</p>
+            The bundle's own include path is the file resolver, so this card calls the engine directly. <code>idPrefix</code>,
+            the engine name of <code>id_prefix</code>, keeps its ids apart from the other examples on the page:</p>
         <pre><code>use MarkupCarve\Carve\Options;
 use MarkupCarve\Carve\Option\Includes;
 
